@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Quicksand", "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-body: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-cream: #FFFBF5;
+  --color-peach-soft: #FFEFE5;
+  --color-peach: #FF8E72;
+  --color-peach-deep: #F27557;
+  --color-mint-soft: #E8F7F0;
+  --color-mint: #4EC297;
+  --color-mint-deep: #37A77E;
+  --color-lavender-soft: #F3EEFF;
+  --color-honey: #F5C45E;
+  --color-honey-soft: #FFF5D6;
+  --color-cocoa: #4A3B38;
+  --color-mocha: #7D6B66;
+  --color-line: #F3E6DC;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color: var(--color-cocoa);
+    background-color: var(--color-cream);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 12% 14%, rgba(255, 224, 206, 0.65) 0%, transparent 45%),
+      radial-gradient(circle at 86% 18%, rgba(209, 245, 230, 0.72) 0%, transparent 44%),
+      radial-gradient(circle at 78% 82%, rgba(235, 225, 255, 0.58) 0%, transparent 46%),
+      radial-gradient(circle at 18% 84%, rgba(255, 242, 204, 0.6) 0%, transparent 44%),
+      #FFFBF5;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.pastel-card {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(243, 230, 220, 0.95);
+  box-shadow:
+    0 14px 36px -12px rgba(214, 152, 130, 0.2),
+    0 4px 12px -4px rgba(125, 107, 102, 0.06);
+}
+
+.holo-sheen {
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 246, 214, 0.45) 38%,
+    rgba(211, 248, 232, 0.45) 50%,
+    rgba(255, 224, 216, 0.45) 62%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  background-size: 220% 220%;
+  animation: holoDrift 7s ease-in-out infinite;
+}
+
+@keyframes holoDrift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-sheen,
+  .animate-float-slow {
+    animation: none;
+  }
+}
