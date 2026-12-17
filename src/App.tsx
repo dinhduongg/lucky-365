@@ -1,15 +1,15 @@
-import { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Gift, RotateCcw, Volume2, VolumeX } from 'lucide-react';
-import { AmbientSky } from './components/AmbientSky';
-import { CalmCorner } from './components/CalmCorner';
-import { GiftUnboxStage } from './components/GiftUnboxStage';
-import { LuckPassCard } from './components/LuckPassCard';
-import { LuckPerksGrid } from './components/LuckPerksGrid';
-import { getValidityWindow } from './data/luckContent';
-import { playPop } from './utils/soundEffects';
+import { useEffect, useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Gift, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { AmbientSky } from "./components/AmbientSky";
+import { CalmCorner } from "./components/CalmCorner";
+import { GiftUnboxStage } from "./components/GiftUnboxStage";
+import { LuckPassCard } from "./components/LuckPassCard";
+import { LuckPerksGrid } from "./components/LuckPerksGrid";
+import { getValidityWindow } from "./data/luckContent";
+import { playPop } from "./utils/soundEffects";
 
-const STORAGE_KEY = 'buff-luck-state-v1';
+const STORAGE_KEY = "buff-luck-state-v1";
 
 interface PersistedState {
   unboxed: boolean;
@@ -23,7 +23,7 @@ interface PersistedState {
 const DEFAULT_STATE: PersistedState = {
   unboxed: false,
   activated: false,
-  recipientName: 'Em May Mắn',
+  recipientName: "Lê Xuân Nhật Quang",
   luckTaps: 0,
   soundEnabled: true,
 };
@@ -34,13 +34,16 @@ function loadState(): PersistedState {
     if (!raw) return DEFAULT_STATE;
     const parsed = JSON.parse(raw) as Partial<PersistedState>;
     const savedName =
-      typeof parsed.recipientName === 'string' && parsed.recipientName.trim()
+      typeof parsed.recipientName === "string" && parsed.recipientName.trim()
         ? parsed.recipientName
         : DEFAULT_STATE.recipientName;
     return {
       ...DEFAULT_STATE,
       ...parsed,
-      recipientName: savedName === 'Chủ Nhân May Mắn' ? DEFAULT_STATE.recipientName : savedName,
+      recipientName:
+        savedName === "Chủ Nhân May Mắn"
+          ? DEFAULT_STATE.recipientName
+          : savedName,
     };
   } catch {
     return DEFAULT_STATE;
@@ -60,7 +63,7 @@ export default function App() {
 
   const validity = useMemo(
     () => getValidityWindow(state.activatedAt),
-    [state.activatedAt]
+    [state.activatedAt],
   );
 
   const toggleSound = () => {
@@ -73,7 +76,7 @@ export default function App() {
 
   const handleUnboxComplete = () => {
     setState((prev) => ({ ...prev, unboxed: true }));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleActivate = () => {
@@ -95,7 +98,7 @@ export default function App() {
   const handleRewrapGift = () => {
     playPop(state.soundEnabled);
     setState((prev) => ({ ...prev, unboxed: false }));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -132,9 +135,15 @@ export default function App() {
           <button
             type="button"
             onClick={toggleSound}
-            aria-label={state.soundEnabled ? 'Tắt âm thanh dịu nhẹ' : 'Bật âm thanh dịu nhẹ'}
+            aria-label={
+              state.soundEnabled
+                ? "Tắt âm thanh dịu nhẹ"
+                : "Bật âm thanh dịu nhẹ"
+            }
             className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#F2E3D8] bg-white/85 px-3 py-1.5 text-xs font-bold text-[#6E5D58] shadow-xs backdrop-blur-md transition-colors hover:bg-white"
-            title={state.soundEnabled ? 'Âm thanh đang bật' : 'Âm thanh đang tắt'}
+            title={
+              state.soundEnabled ? "Âm thanh đang bật" : "Âm thanh đang tắt"
+            }
           >
             {state.soundEnabled ? (
               <Volume2 className="h-4 w-4 text-[#4EC297]" />
@@ -142,7 +151,7 @@ export default function App() {
               <VolumeX className="h-4 w-4 text-[#A4928B]" />
             )}
             <span className="hidden sm:inline">
-              {state.soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt'}
+              {state.soundEnabled ? "Âm thanh: Bật" : "Âm thanh: Tắt"}
             </span>
           </button>
         </div>
@@ -163,7 +172,7 @@ export default function App() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.48, ease: 'easeOut' }}
+              transition={{ duration: 0.48, ease: "easeOut" }}
               className="pt-4 sm:pt-6"
             >
               <LuckPassCard
@@ -189,8 +198,8 @@ export default function App() {
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#F2E3D8] bg-white/75 px-4 py-2 text-xs font-bold text-[#7D6B66] shadow-xs">
                   <Gift className="h-4 w-4 text-[#FF8E72]" />
                   <span>
-                    Chúc mừng sinh nhật em! Anh mong 365 ngày tới của em luôn dịu dàng, nhẹ nhàng và
-                    ngập tràn may mắn 🍀
+                    Chúc mừng sinh nhật! Chúc 365 ngày tới của em luôn dịu dàng,
+                    nhẹ nhàng và ngập tràn may mắn 🍀
                   </span>
                 </div>
               </footer>

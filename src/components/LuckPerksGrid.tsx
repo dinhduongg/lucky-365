@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   CheckCircle2,
   Coins,
@@ -8,35 +8,42 @@ import {
   Moon,
   Sparkles,
   Sun,
-} from 'lucide-react';
-import { LUCK_PERKS, type LuckPerk, type PerkIconKey } from '../data/luckContent';
-import { playPop } from '../utils/soundEffects';
+} from "lucide-react";
+import {
+  LUCK_PERKS,
+  type LuckPerk,
+  type PerkIconKey,
+} from "../data/luckContent";
+import { playPop } from "../utils/soundEffects";
 
 interface LuckPerksGridProps {
   soundEnabled: boolean;
 }
 
 function PerkIcon({ icon }: { icon: PerkIconKey }) {
-  const cls = 'h-5 w-5';
+  const cls = "h-5 w-5";
   switch (icon) {
-    case 'heart':
+    case "heart":
       return <Heart className={cls} />;
-    case 'sparkles':
+    case "sparkles":
       return <Sparkles className={cls} />;
-    case 'moon':
+    case "moon":
       return <Moon className={cls} />;
-    case 'coins':
+    case "coins":
       return <Coins className={cls} />;
-    case 'compass':
+    case "compass":
       return <Compass className={cls} />;
-    case 'sun':
+    case "sun":
       return <Sun className={cls} />;
   }
 }
 
 export function LuckPerksGrid({ soundEnabled }: LuckPerksGridProps) {
   const [boostCounts, setBoostCounts] = useState<Record<string, number>>({});
-  const [activeNotice, setActiveNotice] = useState<{ id: string; text: string } | null>(null);
+  const [activeNotice, setActiveNotice] = useState<{
+    id: string;
+    text: string;
+  } | null>(null);
 
   const handleBoostPerk = (perk: LuckPerk) => {
     playPop(soundEnabled);
@@ -48,21 +55,24 @@ export function LuckPerksGrid({ soundEnabled }: LuckPerksGridProps) {
   };
 
   return (
-    <section aria-labelledby="perks-heading" className="mx-auto mt-14 max-w-5xl">
+    <section
+      aria-labelledby="perks-heading"
+      className="mx-auto mt-14 max-w-5xl"
+    >
       <div className="mb-7 text-center">
-        <span className="inline-block rounded-full bg-[#FFF0EA] px-3.5 py-1 text-xs font-bold text-[#D4674C]">
+        {/* <span className="inline-block rounded-full bg-[#FFF0EA] px-3.5 py-1 text-xs font-bold text-[#D4674C]">
           Anh đã thanh toán 100% bằng yêu thương
-        </span>
+        </span> */}
         <h2
           id="perks-heading"
           className="mt-2 font-display text-2xl font-bold text-[#4A3B38] sm:text-3xl"
         >
           6 Quyền Lợi Cụ Thể Trong Gói May Mắn Cả Năm
         </h2>
-        <p className="mx-auto mt-1.5 max-w-xl text-sm font-medium text-[#7D6B66]">
-          Em bấm vào bất kỳ quyền lợi nào đang cần nhất hôm nay để nhận thêm 1 liều buff tức thì nhé
-          🍀
-        </p>
+        {/* <p className="mx-auto mt-1.5 max-w-xl text-sm font-medium text-[#7D6B66]">
+          Em bấm vào bất kỳ quyền lợi nào đang cần nhất hôm nay để nhận thêm 1
+          liều buff tức thì nhé 🍀
+        </p> */}
       </div>
 
       {/* Live Boost Toast */}
@@ -81,7 +91,8 @@ export function LuckPerksGrid({ soundEnabled }: LuckPerksGridProps) {
             </motion.div>
           ) : (
             <span className="text-xs font-semibold text-[#9B8983]">
-              Tất cả 6 quyền lợi đều ở trạng thái sẵn sàng phục vụ em suốt 365 ngày
+              Tất cả 6 quyền lợi đều ở trạng thái sẵn sàng phục vụ em suốt 365
+              ngày
             </span>
           )}
         </AnimatePresence>
@@ -128,7 +139,7 @@ export function LuckPerksGrid({ soundEnabled }: LuckPerksGridProps) {
               <div className="mt-5">
                 <div className="mb-1.5 flex items-center justify-between text-xs font-bold">
                   <span className="text-[#8E7C76]">
-                    {count > 0 ? `Đã buff thêm ×${count}` : 'Hiệu lực cả năm'}
+                    {count > 0 ? `Đã buff thêm ×${count}` : "Hiệu lực cả năm"}
                   </span>
                   <span className="text-[#37A77E]">100%</span>
                 </div>

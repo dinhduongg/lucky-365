@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Pause, Play, Sparkles, Wind } from 'lucide-react';
-import { MASCOT_WISHES } from '../data/luckContent';
-import { LuckyMascot } from './illustrations/LuckyMascot';
-import { playMascotChime, playPop } from '../utils/soundEffects';
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Pause, Play, Sparkles, Wind } from "lucide-react";
+import { MASCOT_WISHES } from "../data/luckContent";
+import { LuckyMascot } from "./illustrations/LuckyMascot";
+import { playMascotChime, playPop } from "../utils/soundEffects";
 
 interface CalmCornerProps {
   luckTaps: number;
@@ -12,20 +12,42 @@ interface CalmCornerProps {
 }
 
 const BREATH_PHASES = [
-  { label: 'Hít vào bình yên...', seconds: 4, scale: 1.24, ringColor: 'from-[#8BE2C0] to-[#B9F0D9]' },
-  { label: 'Giữ nhẹ một chút...', seconds: 2, scale: 1.24, ringColor: 'from-[#F9D689] to-[#FFE7B3]' },
-  { label: 'Thở ra hết muộn phiền...', seconds: 4, scale: 0.86, ringColor: 'from-[#FFB6A0] to-[#FFD8CB]' },
+  {
+    label: "Hít vào bình yên...",
+    seconds: 4,
+    scale: 1.24,
+    ringColor: "from-[#8BE2C0] to-[#B9F0D9]",
+  },
+  {
+    label: "Giữ nhẹ một chút...",
+    seconds: 2,
+    scale: 1.24,
+    ringColor: "from-[#F9D689] to-[#FFE7B3]",
+  },
+  {
+    label: "Thở ra hết muộn phiền...",
+    seconds: 4,
+    scale: 0.86,
+    ringColor: "from-[#FFB6A0] to-[#FFD8CB]",
+  },
 ] as const;
 
-export function CalmCorner({ luckTaps, onPetMascot, soundEnabled }: CalmCornerProps) {
+export function CalmCorner({
+  luckTaps,
+  onPetMascot,
+  soundEnabled,
+}: CalmCornerProps) {
   const [breathingActive, setBreathingActive] = useState(true);
-  const [breathState, setBreathState] = useState<{ phaseIndex: number; secondsLeft: number }>({
+  const [breathState, setBreathState] = useState<{
+    phaseIndex: number;
+    secondsLeft: number;
+  }>({
     phaseIndex: 0,
     secondsLeft: BREATH_PHASES[0].seconds,
   });
 
   const [wishIndex, setWishIndex] = useState(0);
-  const [catMood, setCatMood] = useState<'idle' | 'happy'>('idle');
+  const [catMood, setCatMood] = useState<"idle" | "happy">("idle");
 
   useEffect(() => {
     if (!breathingActive) return;
@@ -57,17 +79,20 @@ export function CalmCorner({ luckTaps, onPetMascot, soundEnabled }: CalmCornerPr
   const handlePet = () => {
     playMascotChime(soundEnabled);
     onPetMascot();
-    setCatMood('happy');
+    setCatMood("happy");
     setWishIndex((prev) => {
       let next = Math.floor(Math.random() * MASCOT_WISHES.length);
       if (next === prev) next = (prev + 1) % MASCOT_WISHES.length;
       return next;
     });
-    window.setTimeout(() => setCatMood('idle'), 950);
+    window.setTimeout(() => setCatMood("idle"), 950);
   };
 
   return (
-    <section aria-labelledby="calm-corner-heading" className="mx-auto mt-14 max-w-5xl">
+    <section
+      aria-labelledby="calm-corner-heading"
+      className="mx-auto mt-14 max-w-5xl"
+    >
       <div className="mb-6 text-center">
         <h2
           id="calm-corner-heading"
@@ -76,7 +101,8 @@ export function CalmCorner({ luckTaps, onPetMascot, soundEnabled }: CalmCornerPr
           Góc Nhỏ Giải Tỏa Căng Thẳng & Nạp Vận May
         </h2>
         <p className="mt-1.5 text-sm font-medium text-[#7D6B66]">
-          Mỗi khi thấy hơi mệt, em dừng lại đây 10 giây thở nhẹ và xoa đầu mèo thần tài nhé
+          Mỗi khi thấy hơi mệt, em dừng lại đây 10 giây thở nhẹ và xoa đầu mèo
+          thần tài nhé
         </p>
       </div>
 
@@ -114,28 +140,30 @@ export function CalmCorner({ luckTaps, onPetMascot, soundEnabled }: CalmCornerPr
                 scale: breathingActive ? currentPhase.scale * 1.12 : 1,
                 opacity: breathingActive ? 0.35 : 0.2,
               }}
-              transition={{ duration: currentPhase.seconds, ease: 'easeInOut' }}
+              transition={{ duration: currentPhase.seconds, ease: "easeInOut" }}
               className={`absolute h-36 w-36 rounded-full bg-gradient-to-br ${currentPhase.ringColor} blur-md`}
             />
             <motion.div
               animate={{
                 scale: breathingActive ? currentPhase.scale : 1,
               }}
-              transition={{ duration: currentPhase.seconds, ease: 'easeInOut' }}
+              transition={{ duration: currentPhase.seconds, ease: "easeInOut" }}
               className={`relative flex h-32 w-32 flex-col items-center justify-center rounded-full border-2 border-white/90 bg-gradient-to-br ${currentPhase.ringColor} shadow-[0_12px_28px_rgba(78,194,151,0.22)]`}
             >
               <span className="font-display text-3xl font-bold text-white drop-shadow-xs">
-                {breathingActive ? secondsLeft : '🌿'}
+                {breathingActive ? secondsLeft : "🌿"}
               </span>
               <span className="text-[11px] font-bold text-white/95">
-                {breathingActive ? 'giây' : 'đang nghỉ'}
+                {breathingActive ? "giây" : "đang nghỉ"}
               </span>
             </motion.div>
           </div>
 
           <div className="min-h-12">
             <p className="font-display text-lg font-bold text-[#4A3B38]">
-              {breathingActive ? currentPhase.label : 'Bấm Tiếp tục bất cứ lúc nào em muốn thở chậm'}
+              {breathingActive
+                ? currentPhase.label
+                : "Bấm Tiếp tục bất cứ lúc nào"}
             </p>
             <p className="mt-0.5 text-xs font-medium text-[#8C7A74]">
               Chỉ cần 3 nhịp thở sâu là tâm trí đã dịu đi rất nhiều rồi

@@ -1,6 +1,6 @@
-import { useState, type MouseEvent } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import confetti from 'canvas-confetti';
+import { useState, type MouseEvent } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import confetti from "canvas-confetti";
 import {
   CalendarCheck2,
   Check,
@@ -8,11 +8,11 @@ import {
   Pencil,
   ShieldCheck,
   Sparkles,
-} from 'lucide-react';
-import type { ValidityWindow } from '../data/luckContent';
-import { LuckyMascot } from './illustrations/LuckyMascot';
-import { exportLuckCardPng } from '../utils/exportLuckCard';
-import { playActivateFanfare, playPop } from '../utils/soundEffects';
+} from "lucide-react";
+import type { ValidityWindow } from "../data/luckContent";
+import { LuckyMascot } from "./illustrations/LuckyMascot";
+import { exportLuckCardPng } from "../utils/exportLuckCard";
+import { playActivateFanfare, playPop } from "../utils/soundEffects";
 
 interface LuckPassCardProps {
   recipientName: string;
@@ -62,7 +62,14 @@ export function LuckPassCard({
   };
 
   const triggerPastelConfetti = () => {
-    const colors = ['#52C49A', '#FF8E72', '#F5C45E', '#A8E6CF', '#FFD1DC', '#C8B6F5'];
+    const colors = [
+      "#52C49A",
+      "#FF8E72",
+      "#F5C45E",
+      "#A8E6CF",
+      "#FFD1DC",
+      "#C8B6F5",
+    ];
     confetti({
       particleCount: 95,
       spread: 85,
@@ -104,7 +111,7 @@ export function LuckPassCard({
 
   const handleSaveName = () => {
     const trimmed = draftName.trim();
-    onChangeName(trimmed || 'Em May Mắn');
+    onChangeName(trimmed || "Lê Xuân Nhật Quang");
     setIsEditingName(false);
     playPop(soundEnabled);
   };
@@ -139,11 +146,11 @@ export function LuckPassCard({
           id="luck-pass-heading"
           className="font-display text-3xl font-bold text-[#4A3B38] sm:text-4xl"
         >
-          Chúc Mừng Sinh Nhật Em! Gói May Mắn 100% Đã Về Tay
+          Chúc Mừng Sinh Nhật! Gói May Mắn 100% Đã Về Tay
         </h1>
         <p className="mx-auto mt-2.5 max-w-xl text-sm font-medium text-[#7D6B66] sm:text-base">
-          Tấm thẻ này là món quà anh gửi em cho cả năm: mỗi ngày đều nhẹ nhàng, gặp chuyện lành và
-          luôn có thật nhiều lý do để mỉm cười.
+          Mỗi ngày đều nhẹ nhàng, gặp chuyện lành và luôn có thật nhiều lý do để
+          mỉm cười.
         </p>
       </div>
 
@@ -152,7 +159,7 @@ export function LuckPassCard({
         <motion.div
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+          style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
           className="pastel-card relative overflow-hidden rounded-[2rem] p-5 sm:p-8"
         >
           {/* Soft Pastel Holographic Sheen Overlay */}
@@ -182,7 +189,8 @@ export function LuckPassCard({
                     Gói May Mắn 100% Cả Năm
                   </h2>
                   <p className="mt-1 text-sm font-semibold text-[#E07A5F]">
-                    Phiên bản Chữa Lành & An Yên • Tự động gia hạn nụ cười mỗi sáng
+                    Phiên bản Chữa Lành & An Yên • Tự động gia hạn nụ cười mỗi
+                    sáng
                   </p>
                 </div>
 
@@ -190,7 +198,7 @@ export function LuckPassCard({
                 <div className="rounded-2xl border border-[#F2E3D8] bg-[#FFFBF5]/90 p-3.5 sm:p-4">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-bold tracking-wider text-[#8E7C76] uppercase">
-                      Dành tặng em
+                      Dành tặng
                     </span>
                     {!isEditingName && (
                       <button
@@ -240,22 +248,36 @@ export function LuckPassCard({
                 {/* Luck Meter 99% -> 100% MAXED */}
                 <div>
                   <div className="mb-1.5 flex items-center justify-between text-xs font-bold sm:text-sm">
-                    <span className="text-[#6E5D58]">Chỉ số may mắn trọn năm</span>
-                    <span className={activated ? 'text-[#2F8F6B]' : 'text-[#D68924]'}>
-                      {activated ? '100% MAXED ✨' : '99% — Chờ bấm kích hoạt!'}
+                    <span className="text-[#6E5D58]">
+                      Chỉ số may mắn trọn năm
+                    </span>
+                    <span
+                      className={
+                        activated ? "text-[#2F8F6B]" : "text-[#D68924]"
+                      }
+                    >
+                      {activated ? "100% MAXED ✨" : "99% — Chờ bấm kích hoạt!"}
                     </span>
                   </div>
                   <div className="h-4 overflow-hidden rounded-full bg-[#F3EAE3] p-0.5 shadow-inner">
                     <motion.div
                       initial={false}
-                      animate={{ width: activated ? '100%' : '92%' }}
-                      transition={{ type: 'spring', stiffness: 90, damping: 18 }}
+                      animate={{ width: activated ? "100%" : "92%" }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 90,
+                        damping: 18,
+                      }}
                       className="relative h-full rounded-full bg-gradient-to-r from-[#4EC297] via-[#7ADCB5] to-[#F5C45E]"
                     >
                       {activated && (
                         <motion.div
-                          animate={{ x: ['-100%', '200%'] }}
-                          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                          animate={{ x: ["-100%", "200%"] }}
+                          transition={{
+                            duration: 2.2,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                          }}
                           className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/60 to-transparent"
                         />
                       )}
@@ -263,8 +285,8 @@ export function LuckPassCard({
                   </div>
                   <p className="mt-1.5 text-xs font-medium text-[#8C7A74]">
                     {activated
-                      ? 'Đã khóa cứng mức 100% may mắn — vận xui tự động bị chặn ở ngoài cửa!'
-                      : 'Chỉ còn 1% cuối cùng để khóa cứng gói may mắn 100% cho 365 ngày tới.'}
+                      ? "Đã khóa cứng mức 100% may mắn — vận xui tự động bị chặn ở ngoài cửa!"
+                      : "Chỉ còn 1% cuối cùng để khóa cứng gói may mắn 100% cho 365 ngày tới."}
                   </p>
                 </div>
 
@@ -286,16 +308,20 @@ export function LuckPassCard({
                   <span
                     className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
                       activated
-                        ? 'bg-[#DFF7EC] text-[#267B5A]'
-                        : 'bg-[#FFF5D6] text-[#B27718]'
+                        ? "bg-[#DFF7EC] text-[#267B5A]"
+                        : "bg-[#FFF5D6] text-[#B27718]"
                     }`}
                   >
                     <span
                       className={`h-2 w-2 rounded-full ${
-                        activated ? 'animate-pulse bg-[#37A77E]' : 'bg-[#E5A93B]'
+                        activated
+                          ? "animate-pulse bg-[#37A77E]"
+                          : "bg-[#E5A93B]"
                       }`}
                     />
-                    {activated ? `Đang bảo vệ em (${validity.daysLeft}/365 ngày)` : 'Sẵn sàng kích hoạt'}
+                    {activated
+                      ? `Đang bảo vệ em (${validity.daysLeft}/365 ngày)`
+                      : "Sẵn sàng kích hoạt"}
                   </span>
                 </div>
               </div>
@@ -303,7 +329,7 @@ export function LuckPassCard({
               {/* Right Mascot + Wax Seal Column */}
               <div className="relative flex flex-col items-center justify-center rounded-3xl border border-[#F4E6DC]/80 bg-gradient-to-b from-[#FFFDF9] to-[#FFF4EC]/75 p-4">
                 <LuckyMascot
-                  mood={activated ? 'celebrating' : 'idle'}
+                  mood={activated ? "celebrating" : "idle"}
                   className="h-44 w-44 sm:h-48 sm:w-48"
                 />
 
@@ -315,15 +341,19 @@ export function LuckPassCard({
                       ? { scale: 1, rotate: -8, opacity: 1 }
                       : { scale: 0.9, rotate: -4, opacity: 0.72 }
                   }
-                  transition={{ type: 'spring', stiffness: 260, damping: 16 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 16 }}
                   className={`mt-1 flex items-center gap-2 rounded-full border-2 border-dashed px-4 py-1.5 text-xs font-extrabold tracking-wide shadow-sm ${
                     activated
-                      ? 'border-white/90 bg-[#4EC297] text-white shadow-[#4EC297]/30'
-                      : 'border-[#E7BA5A] bg-[#FFF5D6] text-[#A87019]'
+                      ? "border-white/90 bg-[#4EC297] text-white shadow-[#4EC297]/30"
+                      : "border-[#E7BA5A] bg-[#FFF5D6] text-[#A87019]"
                   }`}
                 >
                   <Sparkles className="h-3.5 w-3.5" />
-                  <span>{activated ? 'ĐÃ KÍCH HOẠT • 100% MAX' : 'CHỜ KÍCH HOẠT 100%'}</span>
+                  <span>
+                    {activated
+                      ? "ĐÃ KÍCH HOẠT • 100% MAX"
+                      : "CHỜ KÍCH HOẠT 100%"}
+                  </span>
                 </motion.div>
               </div>
             </div>
@@ -340,15 +370,15 @@ export function LuckPassCard({
           whileTap={{ scale: 0.97 }}
           className={`inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full px-7 py-3.5 font-display text-base font-bold text-white shadow-lg transition-all sm:w-auto ${
             activated
-              ? 'bg-gradient-to-r from-[#4EC297] to-[#6FD5AE] shadow-[#4EC297]/30'
-              : 'bg-gradient-to-r from-[#FF8E72] via-[#FF9E7D] to-[#F5B958] shadow-[#FF8E72]/35'
+              ? "bg-gradient-to-r from-[#4EC297] to-[#6FD5AE] shadow-[#4EC297]/30"
+              : "bg-gradient-to-r from-[#FF8E72] via-[#FF9E7D] to-[#F5B958] shadow-[#FF8E72]/35"
           }`}
         >
           <Sparkles className="h-5 w-5" />
           <span>
             {activated
-              ? 'Đã Kích Hoạt 100% • Bắn Pháo Ăn Mừng 🎉'
-              : 'Kích Hoạt Gói May Mắn 100% Ngay'}
+              ? "Đã Kích Hoạt 100% • Bắn Pháo Ăn Mừng 🎉"
+              : "Kích Hoạt Gói May Mắn 100% Ngay"}
           </span>
         </motion.button>
 
@@ -368,7 +398,11 @@ export function LuckPassCard({
           ) : (
             <>
               <Download className="h-5 w-5 text-[#F27557]" />
-              <span>{isExporting ? 'Đang tạo ảnh thẻ...' : 'Tải Ảnh Thẻ Kỷ Niệm (.PNG)'}</span>
+              <span>
+                {isExporting
+                  ? "Đang tạo ảnh thẻ..."
+                  : "Tải Ảnh Thẻ Kỷ Niệm (.PNG)"}
+              </span>
             </>
           )}
         </motion.button>
