@@ -1,5 +1,5 @@
-import { useState, type MouseEvent } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import confetti from "canvas-confetti";
 import {
   CalendarCheck2,
@@ -12,7 +12,13 @@ import {
 import type { ValidityWindow } from "../data/luckContent";
 import { LuckyMascot } from "./illustrations/LuckyMascot";
 import { exportLuckCardPng } from "../utils/exportLuckCard";
-import { playActivateFanfare, playPop } from "../utils/soundEffects";
+import {
+  playActivateFanfare,
+  playCatMeowChime,
+  playCatPurr,
+  playCloverSparkle,
+  playPop,
+} from "../utils/soundEffects";
 
 interface LuckPassCardProps {
   recipientName: string;
@@ -37,6 +43,58 @@ export function LuckPassCard({
   const [draftName, setDraftName] = useState(recipientName);
   const [isExporting, setIsExporting] = useState(false);
   const [exportDone, setExportDone] = useState(false);
+  const [pettingCat, setPettingCat] = useState(false);
+  const [mascotNote, setMascotNote] = useState<string | null>(null);
+
+  const lastStrokeRef = useRef(0);
+  const lastPosRef = useRef<{ x: number; y: number } | null>(null);
+  const strokeDistRef = useRef(0);
+  const petTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (petTimerRef.current) window.clearTimeout(petTimerRef.current);
+    };
+  }, []);
+
+  const flashMascotReaction = (note: string) => {
+    setPettingCat(true);
+    setMascotNote(note);
+    if (petTimerRef.current) window.clearTimeout(petTimerRef.current);
+    petTimerRef.current = window.setTimeout(() => {
+      setPettingCat(false);
+      setMascotNote(null);
+    }, 1000);
+  };
+
+  const handleCardCatStroke = (e: PointerEvent<HTMLDivElement>) => {
+    const prev = lastPosRef.current;
+    lastPosRef.current = { x: e.clientX, y: e.clientY };
+    if (!prev) return;
+
+    strokeDistRef.current += Math.hypot(e.clientX - prev.x, e.clientY - prev.y);
+    const now = Date.now();
+    if (strokeDistRef.current >= 28 && now - lastStrokeRef.current >= 680) {
+      strokeDistRef.current = 0;
+      lastStrokeRef.current = now;
+      playCatPurr(soundEnabled);
+      flashMascotReaction("Gừ gừ~ 🐾");
+    }
+  };
+
+  const handleCardCatLeave = () => {
+    lastPosRef.current = null;
+    strokeDistRef.current = 0;
+  };
+
+  const handleCardCatClick = () => {
+    playCatMeowChime(soundEnabled);
+    flashMascotReaction("Meow~ 💛");
+  };
+
+  const handleCardCloverClick = () => {
+    playCloverSparkle(soundEnabled);
+  };
 
   // Subtle 3D tilt physics
   const mouseX = useMotionValue(0.5);
@@ -327,10 +385,31 @@ export function LuckPassCard({
               </div>
 
               {/* Right Mascot + Wax Seal Column */}
-              <div className="relative flex flex-col items-center justify-center rounded-3xl border border-[#F4E6DC]/80 bg-gradient-to-b from-[#FFFDF9] to-[#FFF4EC]/75 p-4">
+              <div
+                onClick={handleCardCatClick}
+                onPointerMove={handleCardCatStroke}
+                onPointerLeave={handleCardCatLeave}
+                title="Vuốt mèo hoặc chạm vào cỏ bốn lá nhé 🐾🍀"
+                className="relative flex cursor-grab flex-col items-center justify-center rounded-3xl border border-[#F4E6DC]/80 bg-gradient-to-b from-[#FFFDF9] to-[#FFF4EC]/75 p-4 active:cursor-grabbing"
+              >
+                <AnimatePresence>
+                  {mascotNote && (
+                    <motion.span
+                      key={mascotNote}
+                      initial={{ opacity: 0, y: 6, scale: 0.85 }}
+                      animate={{ opacity: 1, y: -6, scale: 1 }}
+                      exit={{ opacity: 0, y: -18 }}
+                      className="pointer-events-none absolute top-3 z-20 rounded-full border border-[#F3E2D7] bg-white/95 px-3 py-1 text-xs font-bold text-[#D4674C] shadow-sm"
+                    >
+                      {mascotNote}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+
                 <LuckyMascot
-                  mood={activated ? "celebrating" : "idle"}
+                  mood={pettingCat ? "happy" : activated ? "celebrating" : "idle"}
                   className="h-44 w-44 sm:h-48 sm:w-48"
+                  onCloverClick={handleCardCloverClick}
                 />
 
                 {/* Wax Seal Stamp */}

@@ -7,7 +7,7 @@ import { GiftUnboxStage } from "./components/GiftUnboxStage";
 import { LuckPassCard } from "./components/LuckPassCard";
 import { LuckPerksGrid } from "./components/LuckPerksGrid";
 import { getValidityWindow } from "./data/luckContent";
-import { playPop } from "./utils/soundEffects";
+import { playCloverSparkle, playPop } from "./utils/soundEffects";
 
 const STORAGE_KEY = "buff-luck-state-v1";
 
@@ -107,7 +107,14 @@ export default function App() {
 
       {/* Minimal Floating Top Navigation */}
       <header className="relative z-20 mx-auto flex max-w-5xl items-center justify-between px-4 pt-4 pb-2 sm:px-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#F2E3D8] bg-white/80 px-3.5 py-1.5 shadow-xs backdrop-blur-md">
+        <motion.button
+          type="button"
+          onClick={() => playCloverSparkle(state.soundEnabled)}
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.94 }}
+          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#F2E3D8] bg-white/80 px-3.5 py-1.5 shadow-xs backdrop-blur-md transition-colors hover:border-[#BEE8D8] hover:bg-white"
+          title="Chạm cỏ bốn lá để nghe chuông may mắn 🍀"
+        >
           <span
             className="flex h-6 w-6 items-center justify-center rounded-full bg-[#E9F9F2] text-sm"
             aria-hidden="true"
@@ -117,7 +124,7 @@ export default function App() {
           <span className="font-display text-sm font-bold text-[#4A3B38]">
             Gói May Mắn 100%
           </span>
-        </div>
+        </motion.button>
 
         <div className="flex items-center gap-2">
           {state.unboxed && (

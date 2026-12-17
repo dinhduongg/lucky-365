@@ -3,9 +3,14 @@ import { motion } from 'framer-motion';
 interface LuckyMascotProps {
   mood?: 'idle' | 'happy' | 'celebrating';
   className?: string;
+  onCloverClick?: () => void;
 }
 
-export function LuckyMascot({ mood = 'idle', className = 'w-40 h-40' }: LuckyMascotProps) {
+export function LuckyMascot({
+  mood = 'idle',
+  className = 'w-40 h-40',
+  onCloverClick,
+}: LuckyMascotProps) {
   const isExcited = mood === 'happy' || mood === 'celebrating';
 
   return (
@@ -256,13 +261,30 @@ export function LuckyMascot({ mood = 'idle', className = 'w-40 h-40' }: LuckyMas
           strokeWidth="3.2"
           strokeLinecap="round"
         />
-        {/* 4-Leaf Clover */}
+        {/* 4-Leaf Clover (clickable lucky charm) */}
         <g transform="translate(170 92)">
-          <circle cx="-7" cy="-7" r="9" fill="#6CD3AB" />
-          <circle cx="7" cy="-7" r="9" fill="#4EC297" />
-          <circle cx="-7" cy="7" r="9" fill="#57C99F" />
-          <circle cx="7" cy="7" r="9" fill="#7EE0B9" />
-          <circle cx="0" cy="0" r="4" fill="#FFF6D6" />
+          <motion.g
+            whileHover={onCloverClick ? { scale: 1.2, rotate: 10 } : undefined}
+            whileTap={onCloverClick ? { scale: 0.9 } : undefined}
+            onClick={
+              onCloverClick
+                ? (e) => {
+                    e.stopPropagation();
+                    onCloverClick();
+                  }
+                : undefined
+            }
+            className={onCloverClick ? 'cursor-pointer' : undefined}
+            role={onCloverClick ? 'button' : undefined}
+            aria-label={onCloverClick ? 'Chạm vào cỏ bốn lá may mắn' : undefined}
+          >
+            <circle cx="0" cy="0" r="22" fill="transparent" />
+            <circle cx="-7" cy="-7" r="9" fill="#6CD3AB" />
+            <circle cx="7" cy="-7" r="9" fill="#4EC297" />
+            <circle cx="-7" cy="7" r="9" fill="#57C99F" />
+            <circle cx="7" cy="7" r="9" fill="#7EE0B9" />
+            <circle cx="0" cy="0" r="4" fill="#FFF6D6" />
+          </motion.g>
         </g>
       </motion.g>
 
